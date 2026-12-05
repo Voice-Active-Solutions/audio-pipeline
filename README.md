@@ -16,6 +16,8 @@ pip install -r requirements.txt
 ## Trying it Out
 
 ```bash
+export CE_DATA='{"bucket":"cos-audio-pipeline","endpoint":"","key":"recording.wav","notification":{"bucket_name":"cos-audio-pipeline","content_type":"audio/wav","event_type":"Object:Write","format":"2.0","object_etag":"05d6e696201875989374328581e931a5","object_length":"1368144","object_name":"recording.wav","request_id":"1bf44dbf-8fa7-4d7f-a5c2-21593c3640e9","request_time":"2026-02-12T08:33:16.595Z"},"operation":"Object:Write"}'
+
 python src/main.py
 ```
 
