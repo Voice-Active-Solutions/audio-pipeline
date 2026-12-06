@@ -16,9 +16,18 @@ env:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+
+    outputs:
+      tag_version: ${{ steps.get_tag_version.outputs.version }}
+
     steps:
       - name: Echo PR Merged
         run: echo "Pull request successfully merged.Branch name is ${{ github.head_ref }}"
+
+      - name: Get the version
+        id: get_tag_version
+        run: echo ::set-output name=version::${GITHUB_REF/refs\/tags\//}
+        run: echo "test=hello" >> $GITHUB_OUTPUT
 
       - name: Echo Docker Build Flag
         run: echo "Docker build flag is ${{ env.DO_PUSH }}"
@@ -28,7 +37,7 @@ jobs:
 
       - name: Read version file
         run: |
-           version_info=$(awk -F'"' '/__version__/ {print $2}' ${{ github.workspace }}/app/src/_version.py)
+           version_info="1.0.7"
            echo "version=$version_info" >> "$APP_VERSION"
 
       - name: Set up Docker Buildx
