@@ -11,6 +11,7 @@ env:
   REGISTRY: docker.io
   IMAGE_NAME: jamespeechly/audio-pipeline
   DO_PUSH: ${{ github.ref == 'refs/heads/main' || github.event_name == 'release' }}
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   build-and-push:
