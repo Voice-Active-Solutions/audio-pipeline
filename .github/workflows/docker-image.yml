@@ -27,7 +27,6 @@ jobs:
       - name: Get the version
         id: get_tag_version
         run: echo ::set-output name=version::${GITHUB_REF/refs\/tags\//}
-        run: echo "test=hello" >> $GITHUB_OUTPUT
 
       - name: Echo Docker Build Flag
         run: echo "Docker build flag is ${{ env.DO_PUSH }}"
