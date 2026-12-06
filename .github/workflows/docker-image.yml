@@ -26,6 +26,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Read version file
+        run: |
+           version_info=$(awk -F'"' '/__version__/ {print $2}' src/_version.py)
+           echo "version=$version_info" >> "$APP_VERSION"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
