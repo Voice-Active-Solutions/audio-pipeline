@@ -28,7 +28,7 @@ jobs:
 
       - name: Read version file
         run: |
-           version_info=$(awk -F'"' '/__version__/ {print $2}' /src/_version.py)
+           version_info=$(awk -F'"' '/__version__/ {print $2}' ./src/_version.py)
            echo "version=$version_info" >> "$APP_VERSION"
 
       - name: Set up Docker Buildx
