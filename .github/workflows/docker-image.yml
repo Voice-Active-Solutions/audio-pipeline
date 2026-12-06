@@ -26,18 +26,13 @@ jobs:
 
       - name: Get the version
         id: get_tag_version
-        run: echo ::set-output name=version::${GITHUB_REF/refs\/tags\//}
+        run: echo "name=version::${GITHUB_REF/refs\/tags\//}" >> $GITHUB_OUTPUT
 
       - name: Echo Docker Build Flag
         run: echo "Docker build flag is ${{ env.DO_PUSH }}"
 
       - name: Checkout Code
         uses: actions/checkout@v4
-
-      - name: Read version file
-        run: |
-           version_info="1.0.7"
-           echo "version=$version_info" >> "$APP_VERSION"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
