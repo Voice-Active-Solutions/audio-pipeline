@@ -28,6 +28,14 @@ jobs:
         id: get_tag_version
         run: echo "name=version::${GITHUB_REF/refs\/tags\//}" >> $GITHUB_OUTPUT
 
+      - name: Get latest tag
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          echo "APP_VERSION=${TAG#v}" >> "$GITHUB_ENV"   # strips a leading "v"
+
+      - name: Use version variable
+        run: echo "Building version $APP_VERSION"
+
       - name: Echo Docker Build Flag
         run: echo "Docker build flag is ${{ env.DO_PUSH }}"
 
@@ -39,7 +47,7 @@ jobs:
 
       - name: Log in to Docker Hub
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
