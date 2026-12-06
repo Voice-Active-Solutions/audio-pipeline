@@ -23,17 +23,16 @@ jobs:
     steps:
       - name: Echo PR Merged
         run: echo "Pull request successfully merged.Branch name is ${{ github.head_ref }}"
-
-      - name: Get the version
-        id: get_tag_version
-        run: echo "name=version::${GITHUB_REF/refs\/tags\//}" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # needed so tags are available
 
       - name: Get latest tag
         run: |
           TAG=$(git describe --tags --abbrev=0)
           echo "APP_VERSION=${TAG#v}" >> "$GITHUB_ENV"   # strips a leading "v"
 
-      - name: Use version variable
+      - name: Use it
         run: echo "Building version $APP_VERSION"
 
       - name: Echo Docker Build Flag
